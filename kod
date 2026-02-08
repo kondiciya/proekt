@@ -1,0 +1,159 @@
+import tkinter as tk
+from tkinter import ttk
+from tkinter import messagebox
+
+окно = tk.Tk()
+окно.title("Транспорт - разработка и безопасность")
+окно.geometry("800x620")
+окно.configure(bg="#f0f4f8")
+style = ttk.Style()
+style.configure("TNotebook", tabmargins=[2, 5, 2, 0])
+style.configure("TNotebook.Tab", padding=[12, 8], font=("Arial", 11, "bold"))
+вкладки = ttk.Notebook(окно)
+вкладки.pack(pady=12, padx=15, fill='both', expand=True)
+вкладка1 = ttk.Frame(вкладки)
+вкладки.add(вкладка1, text="Разработка")
+tk.Label(вкладка1, text="Разработка и изготовление", font=("Arial", 17, "bold"), bg="#f0f4f8").pack(pady=15)
+текст1 = tk.Text(вкладка1, wrap="word", font=("Arial", 12), height=9, bg="white", relief="flat", bd=1)
+текст1.pack(padx=25, pady=5, fill="both", expand=False)
+текст1.insert("end", "Основные этапы разработки автомобиля:\n\n")
+текст1.insert("end", "• идея и концепт\n")
+текст1.insert("end", "• компьютерное проектирование (CAD)\n")
+текст1.insert("end", "• 3D-моделирование\n")
+текст1.insert("end", "• создание прототипов\n")
+текст1.insert("end", "• испытания (краш-тесты, полигон, аэродинамика)\n")
+текст1.insert("end", "• подготовка к серийному производству\n\n")
+текст1.insert("end", "Ключевые узлы: двигатель, кузов, подвеска, трансмиссия")
+текст1.config(state="disabled")
+tk.Label(вкладка1, text="Какой узел считаешь самым важным?", font=("Arial", 11), bg="#f0f4f8").pack(pady=8)
+выбор_узел = tk.StringVar(value="двигатель")
+frame_r = tk.Frame(вкладка1, bg="#f0f4f8")
+frame_r.pack(pady=5)
+tk.Radiobutton(frame_r, text="Двигатель", variable=выбор_узел, value="двигатель", font=("Arial", 11), bg="#f0f4f8").pack(side="left", padx=20)
+tk.Radiobutton(frame_r, text="Кузов",     variable=выбор_узел, value="кузов",     font=("Arial", 11), bg="#f0f4f8").pack(side="left", padx=20)
+tk.Radiobutton(frame_r, text="Подвеска",  variable=выбор_узел, value="подвеска",  font=("Arial", 11), bg="#f0f4f8").pack(side="left", padx=20)
+def мнение_узел():
+    узел = выбор_узел.get()
+    ответы = {
+        "двигатель": "Многие согласятся! Мощность и динамика — это сердце машины!",
+        "кузов": "Отличный выбор! Без прочного кузова безопасность под вопросом",
+        "подвеска": "Управляемость и комфорт — очень важный аспект! ️"
+    }
+    messagebox.showinfo("Твоё мнение", ответы.get(узел, "Интересный выбор!"))
+
+tk.Button(вкладка1, text="Поделиться мнением", command=мнение_узел,
+          font=("Arial", 11), bg="#b3d4fc", fg="#003087", relief="raised", width=20).pack(pady=12)
+вкладка2 = ttk.Frame(вкладки)
+вкладки.add(вкладка2, text="Материалы")
+tk.Label(вкладка2, text="Современные материалы в авто", font=("Arial", 17, "bold"), bg="#f0f4f8").pack(pady=15)
+текст2 = tk.Text(вкладка2, wrap="word", font=("Arial", 12), height=9, bg="white", relief="flat", bd=1)
+текст2.pack(padx=25, pady=5, fill="both", expand=False)
+текст2.insert("end", "Популярные материалы сегодня:\n\n")
+текст2.insert("end", "• алюминий — лёгкий и коррозионностойкий\n")
+текст2.insert("end", "• углепластик (карбон) — максимальная жёсткость при малом весе\n")
+текст2.insert("end", "• высокопрочная сталь — лучший баланс цена/прочность\n")
+текст2.insert("end", "• магний — ещё легче алюминия\n")
+текст2.insert("end", "• композиты и армированные полимеры\n\n")
+текст2.insert("end", "Цель: снизить вес → экономия топлива и лучше экология")
+текст2.config(state="disabled")
+tk.Label(вкладка2, text="Какие материалы ты бы использовал в своей мечта-машине?", font=("Arial", 11), bg="#f0f4f8").pack(pady=10)
+var_al = tk.BooleanVar(value=True)
+var_carbon = tk.BooleanVar(value=False)
+var_steel = tk.BooleanVar(value=True)
+var_mg = tk.BooleanVar(value=False)
+frame_check = tk.Frame(вкладка2, bg="#f0f4f8")
+frame_check.pack(pady=5)
+tk.Checkbutton(frame_check, text="Алюминий", variable=var_al, font=("Arial", 11), bg="#f0f4f8").pack(side="left", padx=15)
+tk.Checkbutton(frame_check, text="Карбон",   variable=var_carbon, font=("Arial", 11), bg="#f0f4f8").pack(side="left", padx=15)
+tk.Checkbutton(frame_check, text="Высокопрочная сталь", variable=var_steel, font=("Arial", 11), bg="#f0f4f8").pack(side="left", padx=15)
+tk.Checkbutton(frame_check, text="Магний",  variable=var_mg, font=("Arial", 11), bg="#f0f4f8").pack(side="left", padx=15)
+def показать_материалы():
+    выбранные = []
+    if var_al.get(): выбранные.append("алюминий")
+    if var_carbon.get(): выбранные.append("карбон")
+    if var_steel.get(): выбранные.append("высокопрочную сталь")
+    if var_mg.get(): выбранные.append("магний")
+    if not выбранные:
+        msg = "Ты решил вообще ничего не использовать?"
+    elif len(выбранные) == 1:
+        msg = f"Хороший выбор — {выбранные[0]}! Классика или премиум?"
+    else:
+        msg = f"Твоя машина будет из: {', '.join(выбранные)}\nОчень современно!"
+
+    messagebox.showinfo("Твой выбор материалов", msg)
+tk.Button(вкладка2, text="Показать мой выбор", command=показать_материалы,
+          font=("Arial", 11), bg="#c4e4c4", fg="#1a5c1a", relief="raised", width=20).pack(pady=12)
+вкладка3 = ttk.Frame(вкладки)
+вкладки.add(вкладка3, text="Модернизация")
+tk.Label(вкладка3, text="Модернизация и тюнинг", font=("Arial", 17, "bold"), bg="#f0f4f8").pack(pady=15)
+текст3 = tk.Text(вкладка3, wrap="word", font=("Arial", 12), height=9, bg="white", relief="flat", bd=1)
+текст3.pack(padx=25, pady=5, fill="both", expand=False)
+текст3.insert("end", "Популярные улучшения старых машин:\n\n")
+текст3.insert("end", "• замена двигателя / установка турбо\n")
+текст3.insert("end", "• LED / матричные фары\n")
+текст3.insert("end", "• мультимедиа с Apple CarPlay / Android Auto\n")
+текст3.insert("end", "• перетяжка салона (кожа, алькантара)\n")
+текст3.insert("end", "• новая подвеска (койловеры, пневма)\n")
+текст3.insert("end", "• перекраска или виниловая плёнка\n\n")
+текст3.insert("end", "Хороший рестайлинг даёт машине вторую молодость!")
+текст3.config(state="disabled")
+tk.Label(вкладка3, text="Что бы ты поменял первым в старой машине?", font=("Arial", 11), bg="#f0f4f8").pack(pady=10)
+модернизации = ["Двигатель", "Фары", "Мультимедиа", "Салон", "Подвеска", "Окраска"]
+выбор_mod = tk.StringVar(value=модернизации[0])
+dropdown = ttk.Combobox(вкладка3, textvariable=выбор_mod, values=модернизации, state="readonly", font=("Arial", 11), width=25)
+dropdown.pack(pady=6)
+def мнение_mod():
+    что = выбор_mod.get()
+    комментарии = {
+        "Двигатель": "Мощность превыше всего!",
+        "Фары": "Видимость ночью — это безопасность и стиль!",
+        "Мультимедиа": "Без хорошей музыки и навигации никуда!",
+        "Салон": "Комфорт и эстетика внутри важны не меньше!",
+        "Подвеска": "Управляемость и удовольствие от вождения!",
+        "Окраска": "Свежий вид — половина успеха!"
+    }
+    messagebox.showinfo("Твой приоритет", комментарии[что])
+
+tk.Button(вкладка3, text="Это мой первый апгрейд", command=мнение_mod,
+          font=("Arial", 11), bg="#ffd9b3", fg="#994c00", relief="raised", width=20).pack(pady=12)
+вкладка4 = ttk.Frame(вкладки)
+вкладки.add(вкладка4, text="Безопасность")
+tk.Label(вкладка4, text="Системы безопасности и диагностика", font=("Arial", 17, "bold"), bg="#f0f4f8").pack(pady=15)
+текст4 = tk.Text(вкладка4, wrap="word", font=("Arial", 12), height=9, bg="white", relief="flat", bd=1)
+текст4.pack(padx=25, pady=5, fill="both", expand=False)
+текст4.insert("end", "Главные системы безопасности:\n\n")
+текст4.insert("end", "• ABS — предотвращает блокировку колёс\n")
+текст4.insert("end", "• ESP — стабилизация при заносе\n")
+текст4.insert("end", "• подушки безопасности (6–10+ штук)\n")
+текст4.insert("end", "• ремни с преднатяжителями\n")
+текст4.insert("end", "• автоматическое экстренное торможение\n")
+текст4.insert("end", "• контроль слепых зон, удержание полосы\n\n")
+текст4.insert("end", "Диагностика: OBD-II → чтение ошибок, датчики в реальном времени")
+текст4.config(state="disabled")
+tk.Label(вкладка4, text="Насколько важна для тебя безопасность (1–10)?", font=("Arial", 11), bg="#f0f4f8").pack(pady=12)
+значение = tk.IntVar(value=8)
+шкала = tk.Scale(вкладка4, from_=1, to=10, orient="horizontal", variable=значение,
+                 length=320, font=("Arial", 11), bg="#f0f4f8", troughcolor="#d0e0f0")
+шкала.pack(pady=5)
+def оценка_безопасности():
+    балл = значение.get()
+    if балл <= 4:
+        текст = "Ты больше про скорость и драйв, да?"
+    elif балл <= 7:
+        текст = "Хороший баланс между драйвом и безопасностью"
+    else:
+        текст = f"{балл}/10 — безопасность на первом месте!"
+    messagebox.showinfo("Твоя оценка", текст)
+
+tk.Button(вкладка4, text="Оценить", command=оценка_безопасности,
+          font=("Arial", 11), bg="#ffcccc", fg="#990000", relief="raised", width=20).pack(pady=12)
+def выход():
+    if messagebox.askyesno("Выход", "Закрыть программу?"):
+        окно.destroy()
+
+кнопка_выход = tk.Button(окно, text="Закрыть", font=("Arial", 12, "bold"),
+                         command=выход, bg="#e74c3c", fg="white",
+                         activebackground="#c0392b", relief="raised", width=18)
+кнопка_выход.pack(pady=15)
+
+окно.mainloop()
